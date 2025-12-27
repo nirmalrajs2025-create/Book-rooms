@@ -1,0 +1,56 @@
+﻿MINI PROJECT HANDBOOK ASSIGNMENT
+Course Code & Title: 25ITT11 - C Programming
+Module: Book Room Module
+
+
+void bookRoom() {
+    struct Room r;
+    FILE *fp, *temp;
+    int roomNum, found = 0;
+
+    fp = fopen("rooms.txt", "r");
+    temp = fopen("temp.txt", "w");
+
+    if (fp == NULL) {
+        printf("Error: No rooms available to book!\n");
+        return;
+    }
+
+    printf("\n--- Book a Room ---\n");
+    printf("Enter Room Number to Book: ");
+    scanf("%d", &roomNum);
+
+    while (fscanf(fp, "%d %s %f %d",
+                  &r.roomNo, r.type, &r.price, &r.isBooked) != EOF) {
+
+        if (r.roomNo == roomNum) {
+
+            if (r.isBooked == 1) {
+                printf("Sorry, Room %d is already booked!\n", r.roomNo);
+                fprintf(temp, "%d %s %.2f %d\n",
+                        r.roomNo, r.type, r.price, r.isBooked);
+            } else {
+                r.isBooked = 1;
+                fprintf(temp, "%d %s %.2f %d\n",
+                        r.roomNo, r.type, r.price, r.isBooked);
+                printf("Success! Room %d has been reserved.\n", r.roomNo);
+                found = 1;
+            }
+        } else {
+            fprintf(temp, "%d %s %.2f %d\n",
+                    r.roomNo, r.type, r.price, r.isBooked);
+        }
+    }
+
+    fclose(fp);
+    fclose(temp);
+
+    if (found) {
+        remove("rooms.txt");
+        rename("temp.txt", "rooms.txt");
+    } else {
+        remove("temp.txt");
+        printf("Room not found.\n");
+    }
+}
+

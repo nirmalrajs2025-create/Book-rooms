@@ -1,0 +1,38 @@
+﻿MINI PROJECT HANDBOOK ASSIGNMENT
+Course Code & Title: 25ITT11 - C Programming
+Module: Book Room Module
+
+Function Definition
+The bookRoom() function is a user-defined function used to reserve a room in the hotel management system. It updates the booking status of a selected room by modifying the room record stored in the file.
+Meaning of the Code
+
+1. FILE pointers fp and temp
+   Used to read from the original file and write updated data to a temporary file.
+
+2. fopen("rooms.txt", "r")
+   Opens the room file in read mode.
+
+3. fopen("temp.txt", "w")
+   Creates a temporary file to store updated room records.
+
+4. User input (room number)
+   Accepts the room number that the user wants to book.
+
+5. while (fscanf(...) != EOF)
+   Reads each room record until the end of the file.
+
+6. if (r.roomNo == roomNum)
+   Checks whether the current record matches the requested room.
+
+7. r.isBooked = 1
+   Changes the room status to booked.
+
+8. Copy logic
+   Writes all room records (modified or unmodified) into the temporary file.
+
+9. remove() and rename()
+   Replaces the old file with the updated file after booking.
+
+10. Error handling
+    Displays appropriate messages if the room is already booked or not found.
+
